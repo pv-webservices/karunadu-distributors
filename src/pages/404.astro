@@ -1,23 +1,37 @@
 ---
-// One 404 for both languages (static hosts serve a single 404 page).
+// One branded 404 for both languages (Vercel serves dist/404.html with a real 404 status).
+// noindex, no canonical, no hreflang.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import { categories } from "../data/catalog";
+import { site, waLink, nav } from "../data/site";
 ---
-<Base title="Page not found">
+<Base title="Page not found" description="The page you were looking for could not be found. Browse Karunadu Distributors' products or reach us on WhatsApp or phone." noindex hasAlternate={false}>
   <section class="section nf">
     <div class="wrap">
-      <p class="nf__code">404</p>
+      <p class="nf__code" aria-hidden="true">404</p>
       <h1>This route isn't on our delivery map</h1>
-      <p class="lede">The page you're looking for has moved or doesn't exist.</p>
+      <p class="lede">The page you're looking for has moved or doesn't exist. <span lang="kn">ನೀವು ಹುಡುಕುತ್ತಿರುವ ಪುಟ ಸಿಗಲಿಲ್ಲ.</span></p>
       <div class="btn-row">
         <a class="btn btn--red" href="/">Go to home</a>
         <a class="btn btn--sun" href="/kn/" lang="kn">ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ</a>
-        <a class="btn btn--ghost" href="/products/">Browse products</a>
+        <a class="btn btn--wa" href={waLink("Hello Karunadu Distributors, I couldn't find a page on your website and need help.")} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+        <a class="btn btn--ghost" href={`tel:${site.phones[0].tel}`}><Icon name="phone" /> Call {site.phones[0].display}</a>
       </div>
-      <ul class="nf__links">
-        {categories.map((c) => <li><a href={`/products/${c.slug}/`}>{c.name} <Icon name="arrow" size={16} /></a></li>)}
-      </ul>
+      <div class="nf__cols">
+        <div>
+          <h2>Main sections</h2>
+          <ul class="nf__links">
+            {nav.filter((n) => n.href !== "/").map((n) => <li><a href={n.href}>{n.label.en} <Icon name="arrow" size={16} /></a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Product categories</h2>
+          <ul class="nf__links">
+            {categories.map((c) => <li><a href={`/products/${c.slug}/`}>{c.name} <Icon name="arrow" size={16} /></a></li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
@@ -25,6 +39,9 @@ import { categories } from "../data/catalog";
 <style>
   .nf { min-height: 60vh; }
   .nf__code { font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 10rem); line-height: 1; margin: 0; color: var(--sun); -webkit-text-stroke: 3px var(--ink); }
-  .nf__links { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 8px; max-width: 520px; }
+  .nf__cols { display: grid; gap: 28px; margin-top: 36px; }
+  @media (min-width: 800px) { .nf__cols { grid-template-columns: 1fr 1fr; } }
+  .nf__cols h2 { font-size: 1.3rem; margin-bottom: 12px; }
+  .nf__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .nf__links a { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-decoration: none; font-weight: 600; }
 </style>

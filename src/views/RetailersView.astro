@@ -80,11 +80,11 @@ const hero = resolveImage("retailer-kirana", "tusk-range");
 const quick = products.filter((p) => p.featured).slice(0, 4);
 const benefitIcons = ["whatsapp", "truck", "rupee", "star", "megaphone", "users"];
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.description} crumbs={[{ href: "/retailers/", label: copy.title }]}>
   <PageHero eyebrow={copy.eyebrow} title={copy.h1} lede={copy.lede} image={hero} imageAlt={copy.heroAlt} crumbs={[{ href: "/retailers/", label: copy.title }]}>
     <div class="btn-row">
       <a class="btn btn--red" href="#retailer-form"><Icon name="store" /> {copy.register}</a>
-      <a class="btn btn--wa" href={waLink(copy.priceMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {copy.priceList}</a>
+      <a class="btn btn--wa" href={waLink(copy.priceMsg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.priceList}</a>
     </div>
   </PageHero>
 

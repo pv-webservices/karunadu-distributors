@@ -15,13 +15,13 @@ const s = t(getLang(Astro.url));
       <h2>{s.vanTitleA} <span>{s.vanTitleB}</span></h2>
       <p class="lede">{s.vanLede}</p>
       <div class="btn-row">
-        <a class="btn btn--sun" href={waLink(s.vanWa)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {s.vanRequest}</a>
+        <a class="btn btn--sun" href={waLink(s.vanWa)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {s.vanRequest}</a>
         <a class="btn btn--ghost" href={`tel:${site.phones[0].tel}`}><Icon name="phone" /> {s.vanCall} {site.phones[0].display}</a>
       </div>
     </div>
     {van && (
       <figure class="van__media reveal">
-        <Img image={van} alt={s.vanAlt} sizes="(min-width: 900px) 50vw, 100vw" largeWidth={1280} smallWidth={720} />
+        <Img image={van} alt={s.vanAlt} sizes="(min-width: 900px) 50vw, 100vw" />
         <figcaption><Icon name="qr" size={18} /> {s.vanCaption}</figcaption>
       </figure>
     )}

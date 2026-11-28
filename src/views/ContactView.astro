@@ -12,29 +12,27 @@ const s = t(lang);
 const copy = {
   en: {
     title: "Contact",
-    description: `Contact Karunadu Distributors in Varthur, Bengaluru. Call ${site.phones[0].display}, WhatsApp us, or email ${site.email} for retail orders and brand partnerships.`,
+    description: `Contact Karunadu Distributors in Varthur, Bengaluru. WhatsApp or call ${site.phones[0].display} for retail stock orders and brand partnerships.`,
     eyebrow: "Contact us",
     h1: "Let's talk stock, brands and delivery",
-    lede: "Whether you run a shop or manufacture a product, the fastest way to reach us is WhatsApp. We reply during business hours, usually within a few hours.",
+    lede: "Whether you run a shop or manufacture a product, the fastest way to reach us is WhatsApp. We reply during business hours.",
     fastest: "Fastest response",
     callUs: "Call us",
-    emailHint: "For catalogues & proposals",
     visit: "Visit / hub",
     enqEyebrow: "Send an enquiry",
     enqTitle: "Tell us what you need",
-    enqLede: "Pick “I run a shop” for stock orders or “I'm a brand” for distribution partnerships. Your details open in WhatsApp — nothing is stored on this website.",
+    enqLede: "Pick “I run a shop” for stock orders or “I'm a brand” for distribution partnerships. Your details are placed into a WhatsApp message that you review and send yourself — nothing is stored on or sent from this website.",
     map: "Map",
-    waHi: "Hello Karunadu Distributors!",
+    waHi: "Hello Karunadu Distributors, I would like to enquire about stock and distribution (from the Contact page).",
   },
   kn: {
     title: "ಸಂಪರ್ಕಿಸಿ",
-    description: `ವರ್ತೂರು, ಬೆಂಗಳೂರಿನ ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್ ಸಂಪರ್ಕಿಸಿ. ಅಂಗಡಿ ಆರ್ಡರ್ ಮತ್ತು ಬ್ರ್ಯಾಂಡ್ ಪಾಲುದಾರಿಕೆಗಾಗಿ ${site.phones[0].display} ಕರೆ ಮಾಡಿ, ವಾಟ್ಸಾಪ್ ಮಾಡಿ ಅಥವಾ ${site.email} ಇಮೇಲ್ ಮಾಡಿ.`,
+    description: `ವರ್ತೂರು, ಬೆಂಗಳೂರಿನ ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್ ಸಂಪರ್ಕಿಸಿ. ಅಂಗಡಿ ಆರ್ಡರ್ ಮತ್ತು ಬ್ರ್ಯಾಂಡ್ ಪಾಲುದಾರಿಕೆಗಾಗಿ ವಾಟ್ಸಾಪ್ ಮಾಡಿ ಅಥವಾ ${site.phones[0].display} ಗೆ ಕರೆ ಮಾಡಿ.`,
     eyebrow: "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
     h1: "ಸ್ಟಾಕ್, ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ಡೆಲಿವರಿ ಬಗ್ಗೆ ಮಾತನಾಡೋಣ",
-    lede: "ನೀವು ಅಂಗಡಿ ನಡೆಸುತ್ತಿರಲಿ ಅಥವಾ ಉತ್ಪನ್ನ ತಯಾರಿಸುತ್ತಿರಲಿ — ನಮ್ಮನ್ನು ತಲುಪಲು ವಾಟ್ಸಾಪ್ ಅತಿ ವೇಗದ ದಾರಿ. ಕೆಲಸದ ಸಮಯದಲ್ಲಿ, ಸಾಮಾನ್ಯವಾಗಿ ಕೆಲವೇ ಗಂಟೆಗಳಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇವೆ.",
+    lede: "ನೀವು ಅಂಗಡಿ ನಡೆಸುತ್ತಿರಲಿ ಅಥವಾ ಉತ್ಪನ್ನ ತಯಾರಿಸುತ್ತಿರಲಿ — ನಮ್ಮನ್ನು ತಲುಪಲು ವಾಟ್ಸಾಪ್ ಅತಿ ವೇಗದ ದಾರಿ. ಕೆಲಸದ ಸಮಯದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇವೆ.",
     fastest: "ಅತಿ ವೇಗದ ಉತ್ತರ",
     callUs: "ಕರೆ ಮಾಡಿ",
-    emailHint: "ಕ್ಯಾಟಲಾಗ್ & ಪ್ರಸ್ತಾವನೆಗಳಿಗೆ",
     visit: "ಭೇಟಿ / ಕೇಂದ್ರ",
     enqEyebrow: "ವಿಚಾರಣೆ ಕಳುಹಿಸಿ",
     enqTitle: "ನಿಮಗೆ ಏನು ಬೇಕು ತಿಳಿಸಿ",
@@ -47,13 +45,13 @@ const copy = {
 const mapSrc = mapEmbedUrl(lang);
 const mapLink = site.mapsLink;
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.description} crumbs={[{ href: "/contact/", label: copy.title }]}>
   <PageHero eyebrow={copy.eyebrow} title={copy.h1} lede={copy.lede} crumbs={[{ href: "/contact/", label: copy.title }]} />
 
   <section class="section contact">
     <div class="wrap">
       <div class="cards">
-        <a class="ccard ccard--wa" href={waLink(copy.waHi)} target="_blank" rel="noopener">
+        <a class="ccard ccard--wa" href={waLink(copy.waHi)} target="_blank" rel="noopener noreferrer">
           <span class="ccard__icon"><Icon name="whatsapp" size={28} /></span>
           <span class="ccard__label">{s.whatsapp}</span>
           <strong>{site.phones[0].display}</strong>
@@ -65,13 +63,7 @@ const mapLink = site.mapsLink;
           {site.phones.map((p) => <a href={`tel:${p.tel}`}><strong>{p.display}</strong></a>)}
           <span class="ccard__hint">{site.hours[lang]}</span>
         </div>
-        <a class="ccard" href={`mailto:${site.email}`}>
-          <span class="ccard__icon"><Icon name="mail" size={26} /></span>
-          <span class="ccard__label">{s.email}</span>
-          <strong class="ccard__email">{site.email}</strong>
-          <span class="ccard__hint">{copy.emailHint}</span>
-        </a>
-        <a class="ccard" href={mapLink} target="_blank" rel="noopener">
+        <a class="ccard" href={mapLink} target="_blank" rel="noopener noreferrer">
           <span class="ccard__icon"><Icon name="pin" size={26} /></span>
           <span class="ccard__label">{copy.visit}</span>
           <strong>{site.address.line1[lang]}</strong>
@@ -109,7 +101,6 @@ const mapLink = site.mapsLink;
   .ccard__icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--paper-2); color: var(--chilli); margin-bottom: 8px; }
   .ccard__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .ccard strong { font-family: var(--font-display); font-size: 1.2rem; }
-  .ccard__email { font-size: 1rem !important; overflow-wrap: anywhere; }
   .ccard__hint { margin-top: auto; padding-top: 6px; font-size: 0.88rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
   :lang(kn) .ccard__label { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
   .ccard--wa { background: var(--wa); color: #fff; border-color: var(--wa); }

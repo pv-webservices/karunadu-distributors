@@ -13,12 +13,12 @@ const year = new Date().getFullYear();
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <a class="footer__logo" href={lp(lang, "/")}>
-        <img src="/images/logo.webp" width="44" height="44" alt="" loading="lazy" />
+        <img src="/images/brand/logo.webp" width="44" height="44" alt="" loading="lazy" />
         <span>Karunadu <em>Distributors</em></span>
       </a>
       {lang === "kn" && <p class="footer__kn">{site.nameKn}</p>}
       <p>{s.footerBlurb}</p>
-      <a class="btn btn--sun btn--sm" href={waLink(s.waOrder)} target="_blank" rel="noopener">
+      <a class="btn btn--sun btn--sm" href={waLink(s.waOrder)} target="_blank" rel="noopener noreferrer">
         <Icon name="whatsapp" /> {s.orderOnWa}
       </a>
     </div>
@@ -42,14 +42,18 @@ const year = new Date().getFullYear();
       <ul class="footer__list footer__contact">
         <li><Icon name="pin" size={18} /><span>{fullAddress(lang)}</span></li>
         {site.phones.map((p) => <li><Icon name="phone" size={18} /><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-        <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="whatsapp" size={18} /><a href={waLink(s.waHello)} target="_blank" rel="noopener noreferrer">{s.chatWhatsapp}</a></li>
         <li><Icon name="clock" size={18} /><span>{site.hours[lang]}</span></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer__bottom">
     <span>© {year} {site.name}. {s.rights}</span>
-    <span>{s.footerLine}</span>
+    <span class="footer__reg">
+      <span>{s.gstinLabel}: <b>{site.gstin}</b></span>
+      <span>{s.fssaiLabel}: <b>{site.fssai}</b></span>
+    </span>
+    <span><a href={lp(lang, "/privacy/")}>{s.privacy}</a> • {s.footerLine}</span>
   </div>
 </footer>
 
@@ -70,4 +74,6 @@ const year = new Date().getFullYear();
   .footer__contact li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
   .footer__contact :global(svg) { margin-top: 3px; color: var(--sun); }
   .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 18px; padding-bottom: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+  .footer__reg { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; }
+  .footer__reg b { font-weight: 600; color: rgba(255, 255, 255, 0.86); letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
 </style>

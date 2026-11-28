@@ -17,9 +17,9 @@ const config = Object.freeze({
   quality: process.env.OPENAI_IMAGE_QUALITY || "medium",
   premiumQuality: "high",
   sizes: { landscape: "1536x1024", portrait: "1024x1536", square: "1024x1024" },
-  rawDir: "assets-src/generated",
+  rawDir: "source-files/generated",
   publicDir: "public/images/gen",
-  refDir: "source-assets/photos",
+  refDir: "source-files/photos",
   concurrency: 3,
   timeoutMs: 300_000,
 });

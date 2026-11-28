@@ -13,7 +13,8 @@ const lang = getLang(Astro.url);
 const copy = {
   en: {
     title: "Products & Brands",
-    description: "Browse Karunadu Distributors' catalogue: beverages, kulki drinks, mineral water, goli soda, snacks, spices, pickles, dairy and bakery ingredients from trusted brands. Order on WhatsApp.",
+    description: "Browse our catalogue of beverages, kulki drinks, mineral water, goli soda, snacks, spices, pickles, dairy and bakery ingredients. Enquire on WhatsApp.",
+    gridTitle: "All products",
     h1: "Everything your counter needs, from one distributor",
     lede: `${products.length} product lines from ${brands.length} brands across five categories. Add items to your order list and send it to us on WhatsApp — we'll confirm pricing and delivery.`,
     priceList: "Get price list",
@@ -35,7 +36,8 @@ const copy = {
   },
   kn: {
     title: "ಉತ್ಪನ್ನಗಳು & ಬ್ರ್ಯಾಂಡ್‌ಗಳು",
-    description: "ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್ ಕ್ಯಾಟಲಾಗ್: ಪಾನೀಯಗಳು, ಕುಲ್ಕಿ ಡ್ರಿಂಕ್ಸ್, ಮಿನರಲ್ ವಾಟರ್, ಗೋಲಿ ಸೋಡಾ, ಸ್ನ್ಯಾಕ್ಸ್, ಮಸಾಲೆ, ಉಪ್ಪಿನಕಾಯಿ, ಡೈರಿ ಮತ್ತು ಬೇಕರಿ ಸಾಮಗ್ರಿಗಳು. ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ.",
+    description: "ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್ ಕ್ಯಾಟಲಾಗ್: ಪಾನೀಯ, ಕುಲ್ಕಿ, ಮಿನರಲ್ ವಾಟರ್, ಗೋಲಿ ಸೋಡಾ, ಸ್ನ್ಯಾಕ್ಸ್, ಮಸಾಲೆ, ಉಪ್ಪಿನಕಾಯಿ, ಡೈರಿ ಮತ್ತು ಬೇಕರಿ ಸಾಮಗ್ರಿ. ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ.",
+    gridTitle: "ಎಲ್ಲ ಉತ್ಪನ್ನಗಳು",
     h1: "ನಿಮ್ಮ ಕೌಂಟರ್‌ಗೆ ಬೇಕಾದ ಎಲ್ಲವೂ — ಒಬ್ಬರೇ ವಿತರಕರಿಂದ",
     lede: `ಐದು ವಿಭಾಗಗಳಲ್ಲಿ ${brands.length} ಬ್ರ್ಯಾಂಡ್‌ಗಳ ${products.length} ಉತ್ಪನ್ನಗಳು. ಉತ್ಪನ್ನಗಳನ್ನು ಆರ್ಡರ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ — ಬೆಲೆ ಮತ್ತು ಡೆಲಿವರಿಯನ್ನು ನಾವು ಖಚಿತಪಡಿಸುತ್ತೇವೆ.`,
     priceList: "ಬೆಲೆ ಪಟ್ಟಿ ಪಡೆಯಿರಿ",
@@ -57,10 +59,10 @@ const copy = {
   },
 }[lang];
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.description} crumbs={[{ href: "/products/", label: copy.title }]}>
   <PageHero eyebrow={copy.title} title={copy.h1} lede={copy.lede} crumbs={[{ href: "/products/", label: copy.title }]}>
     <div class="btn-row">
-      <a class="btn btn--wa" href={waLink(copy.priceMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {copy.priceList}</a>
+      <a class="btn btn--wa" href={waLink(copy.priceMsg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.priceList}</a>
     </div>
   </PageHero>
 
@@ -82,15 +84,16 @@ const copy = {
 
   <section class="section catalog">
     <div class="wrap">
+      <h2 class="visually-hidden">{copy.gridTitle}</h2>
       <p class="catalog__count" data-count aria-live="polite">{copy.countAll}</p>
       <div class="products-grid" data-grid>
-        {products.map((p, i) => <ProductCard product={p} eager={i < 2} />)}
+        {products.map((p, i) => <ProductCard product={p} eager={i < 1} />)}
       </div>
       <div class="catalog__empty" data-empty hidden>
         <Icon name="search" size={34} />
         <h3>{copy.emptyTitle}</h3>
         <p>{copy.emptyText}</p>
-        <a class="btn btn--wa btn--sm" href={waLink(copy.askMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {copy.askWa}</a>
+        <a class="btn btn--wa btn--sm" href={waLink(copy.askMsg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.askWa}</a>
       </div>
       <p class="catalog__note"><Icon name="star" size={18} /> {copy.note}</p>
     </div>

@@ -7,36 +7,68 @@ import OrderDrawer from "../components/OrderDrawer.astro";
 import { site, fullAddress } from "../data/site";
 import { getLang, stripLang, lp } from "../i18n";
 import { t, clientStrings } from "../i18n/ui";
+import { jsonLdScript } from "../lib/seo";
+
+export interface Crumb { href: string; label: string; }
 
 interface Props {
   title: string;
   description?: string;
+  /** 1200×630 social preview. Defaults to the branded OG image. */
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Utility pages (404 etc.): noindex, no canonical, no hreflang, left out of the sitemap. */
+  noindex?: boolean;
+  /** Breadcrumb trail after "Home" (unlocalised paths). Drives BreadcrumbList JSON-LD. */
+  crumbs?: Crumb[];
+  /** Set false for pages with no Kannada twin. */
+  hasAlternate?: boolean;
 }
 const lang = getLang(Astro.url);
 const s = t(lang);
-const { title, description = site.description[lang], image = "/images/gen/hero-distribution.webp" } = Astro.props;
-const isHome = stripLang(Astro.url.pathname) === "/";
-const homeTitle = lang === "kn"
-  ? `${site.nameKn} — ಬೆಂಗಳೂರಿನ ಆಹಾರ, ಪಾನೀಯ & FMCG ವಿತರಕರು`
-  : `${site.name} — Food, Beverage & FMCG Distributor in Bengaluru`;
-const pageTitle = isHome ? homeTitle : `${title} | ${lang === "kn" ? site.nameKn : site.name}`;
-const basePath = stripLang(Astro.url.pathname);
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const enUrl = new URL(lp("en", basePath), Astro.site);
-const knUrl = new URL(lp("kn", basePath), Astro.site);
-const ogImage = new URL(image, Astro.site);
+const {
+  title,
+  description = site.description[lang],
+  image = "/images/og/og-default.jpg",
+  imageAlt = lang === "kn" ? `${site.nameKn} — ಆಹಾರ, ಪಾನೀಯ & FMCG ವಿತರಕರು, ಬೆಂಗಳೂರು` : `${site.name} — food, beverage & FMCG distributor in Bengaluru`,
+  imageWidth = 1200,
+  imageHeight = 630,
+  noindex = false,
+  crumbs = [],
+  hasAlternate = true,
+} = Astro.props;
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const brandName = lang === "kn" ? site.nameKn : site.name;
+const basePath = stripLang(Astro.url.pathname);
+const isHome = basePath === "/";
+const homeTitle = lang === "kn"
+  ? `${site.nameKn} — ಬೆಂಗಳೂರಿನ FMCG ವಿತರಕರು`
+  : `${site.name} | FMCG Distributor in Bengaluru`;
+const pageTitle = isHome ? homeTitle : `${title} | ${brandName}`;
+const origin = Astro.site!;
+const canonical = new URL(Astro.url.pathname, origin).toString();
+const enUrl = new URL(lp("en", basePath), origin).toString();
+const knUrl = new URL(lp("kn", basePath), origin).toString();
+const ogImage = new URL(image, origin).toString();
+const homeUrl = new URL("/", origin).toString();
+const businessId = `${homeUrl}#business`;
+const websiteId = `${homeUrl}#website`;
+const inLanguage = lang === "kn" ? "kn-IN" : "en-IN";
+
+const business = {
   "@type": "WholesaleStore",
+  "@id": businessId,
   name: site.name,
   alternateName: site.nameKn,
-  description: site.description[lang],
-  url: new URL(lp(lang, "/"), Astro.site).toString(),
-  image: ogImage.toString(),
-  telephone: site.phones.map((p) => p.tel),
-  email: site.email,
+  description: site.description.en,
+  url: homeUrl,
+  logo: { "@type": "ImageObject", url: new URL("/web-app-manifest-512x512.png", origin).toString(), width: 512, height: 512 },
+  image: new URL("/images/og/og-default.jpg", origin).toString(),
+  telephone: site.phones[0].tel,
+  contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "sales", areaServed: "IN", availableLanguage: ["en", "kn"] })),
+  taxID: site.gstin,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.streetEn,
@@ -47,10 +79,39 @@ const jsonLd = {
   },
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
   hasMap: site.mapsLink,
-  areaServed: ["Bengaluru", "Karnataka"],
-  openingHours: "Mo-Sa 09:00-20:00",
-  inLanguage: lang === "kn" ? "kn-IN" : "en-IN",
+  areaServed: [{ "@type": "City", name: "Bengaluru" }, { "@type": "State", name: "Karnataka" }],
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "20:00",
+  }],
 };
+
+const website = { "@type": "WebSite", "@id": websiteId, url: homeUrl, name: site.name, alternateName: site.nameKn, inLanguage: ["en-IN", "kn-IN"], publisher: { "@id": businessId } };
+
+const trail = [{ href: "/", label: s.home }, ...crumbs];
+const breadcrumb = !isHome && !noindex && crumbs.length > 0
+  ? {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: new URL(lp(lang, c.href), origin).toString() })),
+    }
+  : null;
+
+const webpage = noindex ? null : {
+  "@type": "WebPage",
+  "@id": `${canonical}#webpage`,
+  url: canonical,
+  name: pageTitle,
+  description,
+  inLanguage,
+  isPartOf: { "@id": websiteId },
+  about: { "@id": businessId },
+  ...(breadcrumb ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
+};
+
+const graph = { "@context": "https://schema.org", "@graph": [business, website, webpage, breadcrumb].filter(Boolean) };
 ---
 <!doctype html>
 <html lang={lang === "kn" ? "kn" : "en-IN"}>
@@ -59,32 +120,51 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en-IN" href={enUrl} />
-    <link rel="alternate" hreflang="kn-IN" href={knUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && hasAlternate && (
+      <>
+        <link rel="alternate" hreflang="en-IN" href={enUrl} />
+        <link rel="alternate" hreflang="kn-IN" href={knUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
     <meta name="theme-color" content="#fffaf1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content={image.endsWith(".png") ? "image/png" : image.endsWith(".webp") ? "image/webp" : "image/jpeg"} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={lang === "kn" ? "kn_IN" : "en_IN"} />
-    <meta property="og:locale:alternate" content={lang === "kn" ? "en_IN" : "kn_IN"} />
+    {hasAlternate && <meta property="og:locale:alternate" content={lang === "kn" ? "en_IN" : "kn_IN"} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="geo.region" content="IN-KA" />
     <meta name="geo.placename" content={fullAddress("en")} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script type="application/json" id="i18n-client" set:html={JSON.stringify(clientStrings(lang))} />
+    <script type="application/ld+json" set:html={jsonLdScript(graph)} />
+    <script type="application/json" id="i18n-client" set:html={jsonLdScript(clientStrings(lang))} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <a class="skip-link" href="#main">{s.skip}</a>
     <Header />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

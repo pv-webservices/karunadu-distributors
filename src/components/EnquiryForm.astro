@@ -2,8 +2,8 @@
 // WhatsApp enquiry forms for retailers and brands. mode="both" shows tabs.
 import Icon from "./Icon.astro";
 import { categories, catName } from "../data/catalog";
-import { site } from "../data/site";
-import { getLang } from "../i18n";
+import { site, waLink } from "../data/site";
+import { getLang, lp } from "../i18n";
 import { t } from "../i18n/ui";
 
 interface Props { mode?: "retailer" | "manufacturer" | "both"; initial?: "retailer" | "manufacturer"; }
@@ -14,6 +14,7 @@ const showRetailer = mode !== "manufacturer";
 const showMaker = mode !== "retailer";
 const uid = Math.random().toString(36).slice(2, 7);
 const id = (s: string) => `${s}-${uid}`;
+const directWa = waLink(mode === "manufacturer" ? s.mIntro : s.rIntro);
 ---
 <div class="eform" data-eform>
   {mode === "both" && (
@@ -37,13 +38,14 @@ const id = (s: string) => `${s}-${uid}`;
           <p>{s.rText}</p>
         </div>
       </div>
+      <p class="eform__summary" data-form-summary role="alert" tabindex="-1" hidden></p>
       <div class="field-row">
-        <div class="field"><label for={id("r-shop")}>{s.shopName} *</label><input id={id("r-shop")} name="shop" required maxlength="80" autocomplete="organization" placeholder={s.shopPh} /></div>
-        <div class="field"><label for={id("r-name")}>{s.ownerName} *</label><input id={id("r-name")} name="name" required maxlength="60" autocomplete="name" placeholder={s.ownerPh} /></div>
+        <div class="field"><label for={id("r-shop")}>{s.shopName} *</label><input id={id("r-shop")} name="shop" required minlength="2" maxlength="80" autocomplete="organization" placeholder={s.shopPh} /></div>
+        <div class="field"><label for={id("r-name")}>{s.ownerName} *</label><input id={id("r-name")} name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder={s.ownerPh} /></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for={id("r-phone")}>{s.mobileWa} *</label><input id={id("r-phone")} name="phone" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel" placeholder={s.mobilePh} /></div>
-        <div class="field"><label for={id("r-area")}>{s.areaLocality} *</label><input id={id("r-area")} name="area" required maxlength="80" placeholder={s.areaPhLong} /></div>
+        <div class="field"><label for={id("r-phone")}>{s.mobileWa} *</label><input id={id("r-phone")} name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder={s.mobilePh} /></div>
+        <div class="field"><label for={id("r-area")}>{s.areaLocality} *</label><input id={id("r-area")} name="area" required minlength="2" maxlength="80" placeholder={s.areaPhLong} /></div>
       </div>
       <div class="field-row">
         <div class="field">
@@ -60,8 +62,13 @@ const id = (s: string) => `${s}-${uid}`;
           </select>
         </div>
       </div>
+      <div class="field field--check">
+        <input id={id("r-consent")} name="consent" type="checkbox" required data-no-message />
+        <label for={id("r-consent")}>{s.consentA} <a href={lp(lang, "/privacy/")}>{s.consentLink}</a>{s.consentB} *</label>
+      </div>
       <button class="btn btn--wa btn--block" type="submit"><Icon name="whatsapp" /> {s.rSend}</button>
-      <p class="eform__done" data-form-done hidden><Icon name="check" size={18} /> {s.formDone}</p>
+      <p class="eform__note">{s.sendNote}</p>
+      <div class="eform__status" data-form-status role="status" aria-live="polite" hidden></div>
     </form>
   )}
 
@@ -75,15 +82,13 @@ const id = (s: string) => `${s}-${uid}`;
           <p>{s.mText}</p>
         </div>
       </div>
+      <p class="eform__summary" data-form-summary role="alert" tabindex="-1" hidden></p>
       <div class="field-row">
-        <div class="field"><label for={id("m-company")}>{s.company} *</label><input id={id("m-company")} name="company" required maxlength="80" autocomplete="organization" placeholder={s.companyPh} /></div>
-        <div class="field"><label for={id("m-name")}>{s.contactPerson} *</label><input id={id("m-name")} name="name" required maxlength="60" autocomplete="name" placeholder={s.contactPh} /></div>
+        <div class="field"><label for={id("m-company")}>{s.company} *</label><input id={id("m-company")} name="company" required minlength="2" maxlength="80" autocomplete="organization" placeholder={s.companyPh} /></div>
+        <div class="field"><label for={id("m-name")}>{s.contactPerson} *</label><input id={id("m-name")} name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder={s.contactPh} /></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for={id("m-phone")}>{s.mobileWa} *</label><input id={id("m-phone")} name="phone" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel" placeholder={s.mobilePh} /></div>
-        <div class="field"><label for={id("m-email")}>{s.email}</label><input id={id("m-email")} name="email" type="email" maxlength="80" autocomplete="email" placeholder={s.emailPh} /></div>
-      </div>
-      <div class="field-row">
+        <div class="field"><label for={id("m-phone")}>{s.mobileWa} *</label><input id={id("m-phone")} name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder={s.mobilePh} /></div>
         <div class="field">
           <label for={id("m-cat")}>{s.productCategory} *</label>
           <select id={id("m-cat")} name="category" required>
@@ -92,19 +97,30 @@ const id = (s: string) => `${s}-${uid}`;
             <option>{s.otherFmcg}</option>
           </select>
         </div>
-        <div class="field">
-          <label for={id("m-need")}>{s.lookingFor}</label>
-          <select id={id("m-need")} name="need">
-            {s.needs.map((o) => <option>{o}</option>)}
-          </select>
-        </div>
+      </div>
+      <div class="field">
+        <label for={id("m-need")}>{s.lookingFor}</label>
+        <select id={id("m-need")} name="need">
+          {s.needs.map((o) => <option>{o}</option>)}
+        </select>
       </div>
       <div class="field"><label for={id("m-msg")}>{s.aboutProducts}</label><textarea id={id("m-msg")} name="message" rows="3" maxlength="500" placeholder={s.aboutPh}></textarea></div>
+      <div class="field field--check">
+        <input id={id("m-consent")} name="consent" type="checkbox" required data-no-message />
+        <label for={id("m-consent")}>{s.consentA} <a href={lp(lang, "/privacy/")}>{s.consentLink}</a>{s.consentB} *</label>
+      </div>
       <button class="btn btn--leaf btn--block" type="submit"><Icon name="whatsapp" /> {s.mSend}</button>
-      <p class="eform__done" data-form-done hidden><Icon name="check" size={18} /> {s.formDone}</p>
+      <p class="eform__note">{s.sendNote}</p>
+      <div class="eform__status" data-form-status role="status" aria-live="polite" hidden></div>
     </form>
   )}
-  <p class="eform__alt">{s.preferEmail} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <noscript>
+    <div class="eform__nojs">
+      <p>{s.noJs}</p>
+      <a class="btn btn--wa btn--block" href={directWa} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {s.chatWhatsapp}</a>
+    </div>
+  </noscript>
+  <p class="eform__alt">{s.preferCall} <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a> · <a href={directWa} target="_blank" rel="noopener noreferrer">{s.directWa}</a></p>
 </div>
 
 <script>
@@ -147,8 +163,24 @@ const id = (s: string) => `${s}-${uid}`;
   .eform__icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; }
   .eform__icon--sun { background: var(--sun); }
   .eform__icon--leaf { background: var(--leaf-soft); color: var(--leaf); }
-  .eform__done { display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--leaf-2); font-weight: 700; margin: 0; }
-  .eform__done[hidden] { display: none; }
+  .eform__summary { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fde8e8; color: #8a1018; font-weight: 700; font-size: 0.92rem; }
+  .eform__summary[hidden] { display: none; }
+  .eform__note { margin: -4px 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .eform__status { padding: 12px 14px; border-radius: 12px; background: var(--leaf-soft); color: var(--ink); font-size: 0.92rem; }
+  .eform__status[hidden] { display: none; }
+  .eform__status :global(p) { margin: 0; }
+  .eform__status :global(p + p) { margin-top: 6px; }
+  .eform__status :global(.status__link) { font-weight: 700; color: var(--ink); display: inline-block; padding: 4px 0; }
+  .eform__status:global(.is-warn) { background: #fff4d6; }
+  .field--check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+  .field--check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--leaf); }
+  .field--check label { font-weight: 500; font-size: 0.9rem; line-height: 1.45; }
+  .field--check label a { color: var(--ink); font-weight: 700; }
+  .field--check :global(.field__err) { grid-column: 2; }
+  /* Without JavaScript the composer cannot build a message: show the direct link instead. */
+  :global(html:not(.js)) .eform__panel, :global(html:not(.js)) .eform__tabs { display: none; }
+  .eform__nojs { display: grid; gap: 12px; text-align: center; }
+  .eform__nojs p { margin: 0; }
   .eform__alt { text-align: center; font-size: 0.88rem; color: var(--muted); margin: 14px 0 0; }
-  .eform__alt a { color: var(--ink); font-weight: 600; }
+  .eform__alt a { color: var(--ink); font-weight: 700; display: inline-block; padding: 6px 2px; }
 </style>

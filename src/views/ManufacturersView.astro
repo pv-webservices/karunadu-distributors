@@ -82,7 +82,7 @@ const hero = resolveImage("manufacturer-partnership", "beekay-range");
 const van = resolveImage("delivery-van");
 const offerIcons = ["store", "truck", "megaphone", "chart", "users", "handshake"];
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.description} crumbs={[{ href: "/manufacturers/", label: copy.title }]}>
   <PageHero eyebrow={copy.eyebrow} title={copy.h1} lede={copy.lede} image={hero} imageAlt={copy.heroAlt} crumbs={[{ href: "/manufacturers/", label: copy.title }]}>
     <div class="btn-row">
       <a class="btn btn--leaf" href="#brand-form"><Icon name="handshake" /> {copy.partner}</a>
@@ -114,7 +114,7 @@ const offerIcons = ["store", "truck", "megaphone", "chart", "users", "handshake"
     <section class="section section--ink">
       <div class="wrap split">
         <div class="media-frame visibility__img reveal">
-          <Img image={van} alt={copy.vanAlt} sizes="(min-width: 900px) 50vw, 100vw" largeWidth={1280} smallWidth={720} />
+          <Img image={van} alt={copy.vanAlt} sizes="(min-width: 900px) 50vw, 100vw" />
         </div>
         <div class="reveal">
           <p class="eyebrow">{copy.visEyebrow}</p>
@@ -148,7 +148,7 @@ const offerIcons = ["store", "truck", "megaphone", "chart", "users", "handshake"
         <div class="faq">
           {copy.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
         </div>
-        <a class="btn btn--wa chat-btn" href={waLink(copy.chatMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {copy.chat}</a>
+        <a class="btn btn--wa chat-btn" href={waLink(copy.chatMsg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.chat}</a>
       </div>
       <div id="brand-form" class="reveal form-anchor">
         <EnquiryForm mode="manufacturer" />

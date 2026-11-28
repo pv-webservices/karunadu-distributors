@@ -68,7 +68,7 @@ const sideImg = resolveImage("beekay-flatlay");
 const valueIcons = ["clock", "shield", "handshake", "users"];
 const flowIcons = ["factory", "box", "truck", "store"];
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.description} crumbs={[{ href: "/about/", label: copy.title }]}>
   <PageHero eyebrow={copy.eyebrow} title={copy.h1} lede={copy.lede} image={heroImg} imageAlt={copy.heroAlt} crumbs={[{ href: "/about/", label: copy.title }]} />
 
   <section class="section">

@@ -17,7 +17,7 @@ const blurb = catBlurb(category, lang);
 const copy = {
   en: {
     eyebrow: category.priority ? "Top priority category" : "Product category",
-    description: `${name}: ${blurb} Distributed across Bengaluru by Karunadu Distributors.`,
+    description: `${blurb} Supplied by Karunadu Distributors, Bengaluru.`,
     products: "Products",
     brands: "Brands:",
     ask: "Ask for prices",
@@ -29,7 +29,7 @@ const copy = {
   },
   kn: {
     eyebrow: category.priority ? "ಪ್ರಮುಖ ವಿಭಾಗ" : "ಉತ್ಪನ್ನ ವಿಭಾಗ",
-    description: `${name}: ${blurb} ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್ ಮೂಲಕ ಬೆಂಗಳೂರಿನಾದ್ಯಂತ ವಿತರಣೆ.`,
+    description: `${blurb} ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್, ಬೆಂಗಳೂರು.`,
     products: "ಉತ್ಪನ್ನಗಳು",
     brands: "ಬ್ರ್ಯಾಂಡ್‌ಗಳು:",
     ask: "ಬೆಲೆ ಕೇಳಿ",
@@ -48,7 +48,7 @@ const hero = resolveImage(category.image, firstPhoto, subs[0]?.image);
 const others = categories.filter((c) => c.slug !== category.slug);
 const brandList = [...new Set(all.map((p) => p.brand))];
 ---
-<Base title={name} description={copy.description}>
+<Base title={name} description={copy.description} crumbs={[{ href: "/products/", label: copy.products }, { href: `/products/${category.slug}/`, label: catShort(category, lang) }]}>
   <PageHero
     eyebrow={copy.eyebrow}
     title={name}
@@ -59,7 +59,7 @@ const brandList = [...new Set(all.map((p) => p.brand))];
   >
     <p class="cat-brands"><strong>{copy.brands}</strong> <span lang="en">{brandList.join(" • ")}</span></p>
     <div class="btn-row">
-      <a class="btn btn--wa" href={waLink(copy.askMsg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {copy.ask}</a>
+      <a class="btn btn--wa" href={waLink(copy.askMsg)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.ask}</a>
     </div>
   </PageHero>
 

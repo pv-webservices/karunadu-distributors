@@ -26,19 +26,22 @@ const s = t(lang);
 
       <form class="order__form" data-order-form novalidate hidden>
         <p class="order__hint" set:html={s.orderHint} />
+        <p class="order__summary" data-form-summary role="alert" tabindex="-1" hidden></p>
         <div class="field">
           <label for="o-shop">{s.shopName} *</label>
-          <input id="o-shop" name="shop" autocomplete="organization" required maxlength="80" placeholder={s.shopPh} />
+          <input id="o-shop" name="shop" autocomplete="organization" required minlength="2" maxlength="80" placeholder={s.shopPh} />
         </div>
         <div class="field">
           <label for="o-area">{s.areaLocality} *</label>
-          <input id="o-area" name="area" autocomplete="address-level2" required maxlength="80" placeholder={s.areaPh} />
+          <input id="o-area" name="area" autocomplete="address-level2" required minlength="2" maxlength="80" placeholder={s.areaPh} />
         </div>
         <div class="field">
           <label for="o-note">{s.noteOptional}</label>
           <textarea id="o-note" name="note" rows="2" maxlength="300" placeholder={s.notePh}></textarea>
         </div>
         <button class="btn btn--wa btn--block" type="submit"><Icon name="whatsapp" /> {s.sendOrder}</button>
+        <p class="order__hint">{s.sendNote}</p>
+        <div class="order__status" data-form-status role="status" aria-live="polite" hidden></div>
         <button class="order__clear" type="button" data-clear-order><Icon name="trash" size={16} /> {s.clearList}</button>
       </form>
     </div>
@@ -72,6 +75,13 @@ const s = t(lang);
   .order__list:empty { display: none; }
   .order__hint { font-size: 0.88rem; color: var(--muted); margin: 0; }
   .order__form { display: grid; gap: 12px; }
+  .order__summary { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fde8e8; color: #8a1018; font-weight: 700; font-size: 0.9rem; }
+  .order__summary[hidden], .order__status[hidden] { display: none; }
+  .order__status { padding: 12px 14px; border-radius: 12px; background: var(--leaf-soft); font-size: 0.9rem; }
+  .order__status:global(.is-warn) { background: #fff4d6; }
+  .order__status :global(p) { margin: 0; }
+  .order__status :global(p + p) { margin-top: 6px; }
+  .order__status :global(.status__link) { font-weight: 700; color: var(--ink); display: inline-block; padding: 4px 0; }
   .order__form[hidden] { display: none; }
   .order__clear { background: none; border: 0; color: var(--muted); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; justify-content: center; cursor: pointer; padding: 8px; }
   .order__clear:hover { color: var(--chilli); }

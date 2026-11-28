@@ -1,6 +1,6 @@
 // Order list: retailers collect products, then send one WhatsApp enquiry.
 // State lives in localStorage (per device) and is optional — everything still works if storage is blocked.
-import { buildWaUrl, showToast, readField, validateRequired, strings, fmt } from "./shared";
+import { buildWaUrl, showToast, readField, validateForm, openWhatsApp, strings, fmt } from "./shared";
 
 interface OrderItem {
   key: string;
@@ -164,9 +164,11 @@ export function initOrderList(): void {
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!validateRequired(form)) return;
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    if (status) status.hidden = true;
+    if (!validateForm(form)) return;
     const message = buildMessage(readField(form, "shop"), readField(form, "area"), readField(form, "note"));
-    window.open(buildWaUrl(message), "_blank", "noopener");
+    openWhatsApp(buildWaUrl(message), status);
   });
 
   render();

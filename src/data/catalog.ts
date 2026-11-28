@@ -1,4 +1,4 @@
-// Product taxonomy from source-assets/docs/Karunadu_FMCG_Master_Taxonomy.xlsx.
+// Product taxonomy from docs/client-reference/karunadu-fmcg-master-taxonomy.xlsx.
 // Brand, product and flavour names stay in English (as printed on packs); descriptions are bilingual.
 import type { Lang } from "../i18n";
 
@@ -59,7 +59,7 @@ export const categories: readonly Category[] = [
     blurbKn: "ಜ್ಯೂಸ್, ಕುಲ್ಕಿ ಮಾಕ್‌ಟೇಲ್, ಗೋಲಿ ಸೋಡಾ, ಮಿನರಲ್ ವಾಟರ್ ಮತ್ತು ಎನರ್ಜಿ ಡ್ರಿಂಕ್ಸ್ — ಗ್ರಾಹಕರು ಪ್ರತಿದಿನ ಕೇಳುವ, ವೇಗವಾಗಿ ಮಾರಾಟವಾಗುವ ಕೂಲರ್ ಉತ್ಪನ್ನಗಳು.",
     name: "Premium Hydration & Coolers",
     short: "Beverages",
-    blurb: "Fast-moving juices, kulki mocktails, goli soda, mineral water and energy drinks — the cooler-shelf lines shoppers ask for every day.",
+    blurb: "Fast-moving juices, kulki mocktails, goli soda, mineral water and energy drinks — cooler-shelf lines shoppers ask for daily.",
     priority: true,
     tone: "red",
     image: "cat-hydration-coolers",

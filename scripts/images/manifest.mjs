@@ -132,7 +132,7 @@ export const imageTasks = [
     id: "beekay-range",
     kind: "edit",
     premium: true,
-    refs: ["product img-9.jpeg"],
+    refs: ["product-img-9.jpeg"],
     ...landscape,
     prompt:
       "Recreate the exact five bottles from the reference photo (Pudina, Imlee Blast, Mango Kulki, Kokum, Pineapple Kulki) " +
@@ -140,16 +140,16 @@ export const imageTasks = [
       "— do not invent or alter any words. Premium beverage hero shot on a warm cream seamless backdrop with crushed ice, " +
       "fresh mint, a cut mango, pineapple chunks and kokum fruit around the base, soft studio lighting with gentle reflections. Landscape composition.",
   },
-  pack("beekay-mango-kulki", "product img-4.jpeg", "slices of ripe mango and a few ice cubes"),
-  pack("beekay-pineapple-kulki", "product img-5.jpeg", "pineapple chunks and a few ice cubes"),
-  pack("beekay-pudina", "product img-7.jpeg", "fresh mint sprigs, lemon wedge and ice cubes"),
-  pack("beekay-kokum", "product img-6.jpeg", "halved kokum fruits and ice cubes"),
-  pack("beekay-litchi", "product img-2.jpeg", "peeled litchi fruits and ice cubes"),
+  pack("beekay-mango-kulki", "product-img-4.jpeg", "slices of ripe mango and a few ice cubes"),
+  pack("beekay-pineapple-kulki", "product-img-5.jpeg", "pineapple chunks and a few ice cubes"),
+  pack("beekay-pudina", "product-img-7.jpeg", "fresh mint sprigs, lemon wedge and ice cubes"),
+  pack("beekay-kokum", "product-img-6.jpeg", "halved kokum fruits and ice cubes"),
+  pack("beekay-litchi", "product-img-2.jpeg", "peeled litchi fruits and ice cubes"),
   {
     id: "supreme-jal-range",
     kind: "edit",
     premium: true,
-    refs: ["product img-14.jpeg"],
+    refs: ["product-img-14.jpeg"],
     ...landscape,
     prompt:
       "Recreate the exact three water bottles from the reference photo (large, medium and small), keeping bottle shape, " +
@@ -157,12 +157,12 @@ export const imageTasks = [
       "packshot on a cool white-to-aqua seamless backdrop with water droplets on the bottles, a subtle water splash at the " +
       "base and soft studio lighting. Landscape composition.",
   },
-  pack("supreme-jal-1l", "product img-18.jpeg", "a few clear water droplets and a small splash at the base"),
-  pack("supreme-jal-500ml", "product img-13.jpeg", "a few clear water droplets and a small splash at the base"),
-  pack("tusk-range", "product img-16.jpeg", "blueberries, lemon slices, orange segments and ice cubes"),
-  pack("tusk-orange", "product img-17.jpeg", "orange segments and ice cubes"),
-  pack("tusk-classic-lemon", "product img-21.jpeg", "lemon slices, mint and ice cubes"),
-  pack("tusk-blueberry", "product img-20.jpeg", "fresh blueberries and ice cubes"),
+  pack("supreme-jal-1l", "product-img-18.jpeg", "a few clear water droplets and a small splash at the base"),
+  pack("supreme-jal-500ml", "product-img-13.jpeg", "a few clear water droplets and a small splash at the base"),
+  pack("tusk-range", "product-img-16.jpeg", "blueberries, lemon slices, orange segments and ice cubes"),
+  pack("tusk-orange", "product-img-17.jpeg", "orange segments and ice cubes"),
+  pack("tusk-classic-lemon", "product-img-21.jpeg", "lemon slices, mint and ice cubes"),
+  pack("tusk-blueberry", "product-img-20.jpeg", "fresh blueberries and ice cubes"),
   // ── Product scenes (no client photo yet; shown as "illustrative") ──
   scene("salisons-frizz", "Six classic Indian goli soda bottles with glass marble necks in a row — jeera brown, lemon yellow, apple green, pale lemon-salt, orange and cola — fizzing on a wooden street-side soda cart counter with crushed ice and halved lemons."),
   scene("frizz-jinja", "One tall glass of sparkling pale-golden ginger soda with ice and a lime wheel, beside a single marble-neck soda bottle, fresh ginger root slices and a few cloves on a dark slate surface, warm side light."),

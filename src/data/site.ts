@@ -1,21 +1,27 @@
 // Single source of truth for business details. Update here and every page (both languages) follows.
 import type { L, Lang } from "../i18n";
 
+/** Canonical origin. The apex domain is served by Vercel; www redirects here (see vercel.json). */
+export const SITE_URL = "https://karunadudistributors.com";
+
 export const site = {
   name: "Karunadu Distributors",
   nameKn: "ಕರುನಾಡು ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ಸ್",
   tagline: { en: "Connecting brands to every store", kn: "ಪ್ರತಿ ಅಂಗಡಿಗೂ ಬ್ರ್ಯಾಂಡ್‌ಗಳ ಸಂಪರ್ಕ" } satisfies L,
   segments: { en: "Food • Beverages • FMCG", kn: "ಆಹಾರ • ಪಾನೀಯ • FMCG" } satisfies L,
   description: {
-    en: "Bengaluru-based distributor of food, beverage and FMCG brands. We supply supermarkets, kirana stores and wholesalers across Bengaluru and Karnataka, and help manufacturers scale their retail reach.",
-    kn: "ಬೆಂಗಳೂರು ಮೂಲದ ಆಹಾರ, ಪಾನೀಯ ಮತ್ತು FMCG ವಿತರಕರು. ಬೆಂಗಳೂರು ಹಾಗೂ ಕರ್ನಾಟಕದಾದ್ಯಂತ ಸೂಪರ್‌ಮಾರ್ಕೆಟ್, ಕಿರಾಣಿ ಅಂಗಡಿ ಮತ್ತು ಸಗಟು ವ್ಯಾಪಾರಿಗಳಿಗೆ ಪೂರೈಸುತ್ತೇವೆ; ತಯಾರಕರ ಮಾರುಕಟ್ಟೆ ವಿಸ್ತರಣೆಗೆ ನೆರವಾಗುತ್ತೇವೆ.",
+    en: "Bengaluru distributor of food, beverage and FMCG brands, supplying supermarkets, kirana stores and wholesalers across Karnataka. Enquire on WhatsApp.",
+    kn: "ಬೆಂಗಳೂರಿನ ಆಹಾರ, ಪಾನೀಯ ಮತ್ತು FMCG ವಿತರಕರು. ಕರ್ನಾಟಕದಾದ್ಯಂತ ಸೂಪರ್‌ಮಾರ್ಕೆಟ್, ಕಿರಾಣಿ ಅಂಗಡಿ ಮತ್ತು ಸಗಟು ವ್ಯಾಪಾರಿಗಳಿಗೆ ಪೂರೈಕೆ. ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ.",
   } satisfies L,
   phones: [
     { display: "+91 94832 69148", tel: "+919483269148" },
     { display: "+91 87625 70137", tel: "+918762570137" },
   ],
+  // Confirmed client WhatsApp number: international digits only (country code 91, no "+", spaces or dashes).
   whatsapp: "919483269148",
-  email: "sales@karunadudistributors.com",
+  // Statutory registrations shown in the footer and structured data.
+  gstin: "29CQZPS8713H1ZR",
+  fssai: "21226009005490",
   address: {
     line1: { en: "Chikka Nekkundi, Varthur", kn: "ಚಿಕ್ಕ ನೆಕ್ಕುಂದಿ, ವರ್ತೂರು" } satisfies L,
     city: { en: "Bengaluru", kn: "ಬೆಂಗಳೂರು" } satisfies L,
@@ -51,8 +57,16 @@ export const nav = [
   { href: "/contact/", label: { en: "Contact", kn: "ಸಂಪರ್ಕಿಸಿ" } },
 ] as const;
 
-export function waLink(message: string): string {
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+/** Keeps only digits, so "+91 94832-69148" becomes "919483269148". */
+export function normalizeWaNumber(raw: string): string {
+  return raw.replace(/\D/g, "");
+}
+
+/** https://wa.me/<digits>?text=<encoded message>. Opens the chat with the text prefilled; nothing is sent until the visitor taps Send. */
+export function waLink(message: string, number: string = site.whatsapp): string {
+  const digits = normalizeWaNumber(number);
+  if (digits.length < 10 || digits.length > 15) throw new Error(`WhatsApp number must have 10-15 digits, got "${number}"`);
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /** Google Maps embed URL centred on the hub pin, with labels in the page language. */
