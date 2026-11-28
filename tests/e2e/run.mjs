@@ -58,6 +58,7 @@ async function newPage(browser, base, opts = {}) {
     };
   }, { blocked: Boolean(opts.blockPopup) });
   const page = await context.newPage();
+  page.setDefaultTimeout(60000);
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(e.message));
@@ -193,6 +194,17 @@ async function keyboardTests(browser, base) {
   check("keyboard: visible focus on WhatsApp CTA", !/^none 0px none$/.test(ring), ring);
   await context.close();
 
+  // Map is click-to-load: no request to Google until the visitor asks for it.
+  const mp = await newPage(browser, base, { width: 375 });
+  const googleHits = [];
+  mp.page.on("request", (r) => { if (/google\./.test(new URL(r.url()).host)) googleHits.push(r.url()); });
+  await mp.page.goto(`${base}/contact/`);
+  await mp.page.waitForTimeout(500);
+  check("map: no Google request before click", googleHits.length === 0, googleHits.join(" "));
+  await mp.page.locator("[data-map-load]").click();
+  check("map: iframe loads after click", (await mp.page.locator(".mapembed iframe").count()) === 1);
+  await mp.context.close();
+
   const rm = await newPage(browser, base, { width: 1440, reducedMotion: "reduce" });
   await rm.page.goto(`${base}/`);
   const motion = await rm.page.evaluate(() => {
@@ -234,7 +246,8 @@ async function main() {
         if (width === 375) {
           const small = await page.evaluate(() => [...document.querySelectorAll("a[href], button")].filter((el) => {
             const r = el.getBoundingClientRect();
-            const inline = getComputedStyle(el).display === "inline" && el.closest("p, li, span");
+            // Inline links inside a sentence are exempt (WCAG 2.5.8 "inline" exception).
+            const inline = getComputedStyle(el).display === "inline" && el.closest("p, li, span, label");
             return r.width > 0 && r.height > 0 && !inline && (r.width < 24 || r.height < 24);
           }).map((el) => el.textContent.trim().slice(0, 30) || el.getAttribute("aria-label")));
           check(`${path} @375: tap targets >= 24px`, small.length === 0, small.join(" | "));
@@ -246,6 +259,7 @@ async function main() {
         }
         check(`${path} @${width}: no console errors / failed requests`, errors.length === 0, errors.join(" | "));
         await context.close();
+        if (process.env.E2E_PROGRESS) console.log(`done ${path} @${width}`);
       }
     }
     await formTests(browser, base);

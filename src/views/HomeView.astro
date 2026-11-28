@@ -5,8 +5,9 @@ import Img from "../components/Img.astro";
 import CategoryCard from "../components/CategoryCard.astro";
 import ProductCard from "../components/ProductCard.astro";
 import VanBanner from "../components/VanBanner.astro";
+import MapEmbed from "../components/MapEmbed.astro";
 import EnquiryForm from "../components/EnquiryForm.astro";
-import { site, waLink, mapEmbedUrl, fullAddress } from "../data/site";
+import { site, waLink, fullAddress } from "../data/site";
 import { categories, products, brands } from "../data/catalog";
 import { resolveImage } from "../lib/images";
 import { getLang, lp } from "../i18n";
@@ -268,7 +269,7 @@ const posters = ["poster-tusk-cashback", "poster-beekay-store", "poster-beekay-i
           <p class="lede">{copy.campLede}</p>
         </div>
       </div>
-      <ul class="posters" aria-label={copy.campAria}>
+      <ul class="posters" aria-label={copy.campAria} tabindex="0">
         {posters.map((p) => (
           <li><Img image={p.image!} alt={p.alt} sizes="(min-width: 900px) 22vw, 70vw" /></li>
         ))}
@@ -289,9 +290,7 @@ const posters = ["poster-tusk-cashback", "poster-beekay-store", "poster-beekay-i
           <li><span><strong>{copy.hoursLabel}</strong>{site.hours[lang]}</span></li>
         </ul>
         <a class="btn btn--wa enq-wa" href={waLink(copy.waHi)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {copy.quickWa}</a>
-        <div class="home-map">
-          <iframe title={`${copy.mapTitle}: ${fullAddress(lang)}`} src={mapEmbedUrl(lang)} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
+        <MapEmbed />
         <p class="home-map__cap"><Icon name="pin" size={16} /> <span>{fullAddress(lang)}</span> <a href={site.mapsLink} target="_blank" rel="noopener noreferrer">{copy.openMap}</a></p>
       </div>
       <div class="reveal"><EnquiryForm /></div>
@@ -367,10 +366,8 @@ const posters = ["poster-tusk-cashback", "poster-beekay-store", "poster-beekay-i
 
   .campaigns { padding-bottom: 64px; }
   .enq-wa { margin-top: 20px; }
-  .home-map { margin-top: 24px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--paper-2); box-shadow: var(--shadow); }
-  .home-map iframe { width: 100%; height: 100%; border: 0; display: block; }
   .home-map__cap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-  .home-map__cap a { color: var(--chilli); font-weight: 700; }
+  .home-map__cap a { color: var(--chilli); font-weight: 700; display: inline-block; padding: 4px 0; }
   :lang(kn) .hero h1 { font-size: clamp(2.1rem, 8vw, 3.9rem); line-height: 1.25; letter-spacing: 0; }
   :lang(kn) .hl { white-space: normal; }
   .posters { list-style: none; margin: 0; padding: 4px var(--gutter) 12px; display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; }

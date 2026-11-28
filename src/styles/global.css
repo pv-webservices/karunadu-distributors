@@ -20,7 +20,8 @@
   --leaf-2: #138a4b;
   --leaf-soft: #e3f3e8;
   --plum: #7a2b55;
-  --wa: #1fa855;
+  /* WhatsApp green darkened for 4.5:1 contrast with white text (WCAG AA). */
+  --wa: #127a3e;
 
   /* Kannada glyphs fall through to Noto Sans Kannada automatically (unicode-range). */
   --font-display: "Bricolage Grotesque Variable", "Noto Sans Kannada Variable", "Figtree Variable", system-ui, sans-serif;
@@ -115,13 +116,13 @@ p { margin: 0 0 1em; }
 .btn--sun { --bg: var(--sun); --fg: var(--ink); }
 .btn--sun:hover { --bg: #ffd447; }
 .btn--wa { --bg: var(--wa); --fg: #fff; }
-.btn--wa:hover { --bg: #189749; }
+.btn--wa:hover { --bg: #0e6332; }
 .btn--red { --bg: var(--chilli); --fg: #fff; }
 .btn--leaf { --bg: var(--leaf); --fg: #fff; }
 .btn--ghost { --bg: transparent; --fg: currentColor; border-color: currentColor; }
 .btn--ghost:hover { background: rgba(255, 255, 255, 0.08); }
-.btn--sm { min-height: 40px; padding: 8px 16px; font-size: 0.92rem; }
-.btn--block { width: 100%; }
+.btn--sm { min-height: 44px; padding: 8px 16px; font-size: 0.92rem; }
+.btn--block { width: 100%; white-space: normal; text-align: center; line-height: 1.3; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 479px) { .btn-row > .btn { flex: 1 1 100%; } }
 
@@ -152,6 +153,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 1100px) { .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .split { display: grid; gap: 32px; align-items: center; }
+.split > * { min-width: 0; }
 @media (min-width: 900px) { .split { grid-template-columns: 1.05fr 1fr; gap: 64px; } .split--flip > :first-child { order: 2; } }
 
 .media-frame { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); background: var(--paper-2); }
@@ -161,7 +163,8 @@ p { margin: 0 0 1em; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
 @media (min-width: 768px) { .panel { padding: 30px; } }
 .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.ticks li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.ticks li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ticks a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
 .ticks li::before {
   content: ""; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
   background: var(--leaf-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;
@@ -207,6 +210,10 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Kannada words on English pages (language switch, 404) use the system Kannada font,
+   so English pages don't download the 90 KB Noto Sans Kannada web font. */
+:root:lang(en) [lang="kn"] { font-family: "Nirmala UI", "Tunga", "Noto Sans Kannada", "Kohinoor Kannada", "Kannada Sangam MN", system-ui, sans-serif; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

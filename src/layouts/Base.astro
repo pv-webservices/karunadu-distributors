@@ -8,6 +8,9 @@ import { site, fullAddress } from "../data/site";
 import { getLang, stripLang, lp } from "../i18n";
 import { t, clientStrings } from "../i18n/ui";
 import { jsonLdScript } from "../lib/seo";
+// Critical Latin fonts (body + headings), preloaded so first layout uses them instead of re-laying out after a swap.
+import figtreeLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 
 export interface Crumb { href: string; label: string; }
 
@@ -131,6 +134,8 @@ const graph = { "@context": "https://schema.org", "@graph": [business, website, 
         <link rel="alternate" hreflang="x-default" href={enUrl} />
       </>
     )}
+    <link rel="preload" href={figtreeLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fffaf1" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

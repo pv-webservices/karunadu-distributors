@@ -31,7 +31,7 @@ const s = t(lang);
   if (toTop) {
     const SHOW_AFTER_PX = 600;
     const onScroll = () => toTop.classList.toggle("is-on", window.scrollY > SHOW_AFTER_PX);
-    onScroll();
+    requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     toTop.addEventListener("click", (e) => {
       e.preventDefault();
@@ -67,8 +67,8 @@ const s = t(lang);
   }
   :lang(kn) .mbar__item { font-size: 0.72rem; }
   .mbar__item:active { background: var(--paper-2); }
-  .mbar__item--wa { color: #fff; background: var(--wa); margin: 8px 4px; border-radius: 16px; }
-  .mbar__item--wa:active { background: #189749; }
+  .mbar__item--wa { color: #fff; background: var(--wa); margin: 6px 4px; border-radius: 16px; min-height: 48px; }
+  .mbar__item--wa:active { background: #0e6332; }
   .mbar__icon { position: relative; display: inline-flex; }
   .mbar__badge { position: absolute; top: -6px; right: -10px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--chilli); color: #fff; font-size: 0.68rem; display: grid; place-items: center; }
   .mbar__badge[hidden] { display: none; }

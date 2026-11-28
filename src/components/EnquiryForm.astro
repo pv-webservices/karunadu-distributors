@@ -172,7 +172,7 @@ const directWa = waLink(mode === "manufacturer" ? s.mIntro : s.rIntro);
   .eform__status :global(p + p) { margin-top: 6px; }
   .eform__status :global(.status__link) { font-weight: 700; color: var(--ink); display: inline-block; padding: 4px 0; }
   .eform__status:global(.is-warn) { background: #fff4d6; }
-  .field--check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+  .field--check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; }
   .field--check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--leaf); }
   .field--check label { font-weight: 500; font-size: 0.9rem; line-height: 1.45; }
   .field--check label a { color: var(--ink); font-weight: 700; }
