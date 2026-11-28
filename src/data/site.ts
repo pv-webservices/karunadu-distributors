@@ -23,15 +23,15 @@ export const site = {
   gstin: "29CQZPS8713H1ZR",
   fssai: "21226009005490",
   address: {
-    line1: { en: "Chikka Nekkundi, Varthur", kn: "ಚಿಕ್ಕ ನೆಕ್ಕುಂದಿ, ವರ್ತೂರು" } satisfies L,
+    line1: { en: "Madhura Nagar 3rd Stage, Varthur", kn: "ಮಧುರ ನಗರ 3ನೇ ಹಂತ, ವರ್ತೂರು" } satisfies L,
     city: { en: "Bengaluru", kn: "ಬೆಂಗಳೂರು" } satisfies L,
     state: { en: "Karnataka", kn: "ಕರ್ನಾಟಕ" } satisfies L,
     pin: "560087",
     // Plain-English values for structured data and map lookups.
-    streetEn: "Chikka Nekkundi, Varthur",
+    streetEn: "Madhura Nagar 3rd Stage, Varthur",
   },
   hours: { en: "Mon – Sat, 9:00 AM – 8:00 PM", kn: "ಸೋಮ – ಶನಿ, ಬೆಳಿಗ್ಗೆ 9:00 – ರಾತ್ರಿ 8:00" } satisfies L,
-  mapsQuery: "Varthur, Bengaluru, Karnataka 560087",
+  mapsQuery: "Madhura Nagar 3rd Stage, Varthur, Bengaluru, Karnataka 560087",
   // Exact Google Maps pin for the Varthur hub.
   geo: { lat: 12.9388909, lng: 77.7660651 },
   mapsLink: "https://maps.app.goo.gl/jj3rJC2NiPcGTpdr5",

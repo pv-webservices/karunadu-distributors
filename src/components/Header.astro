@@ -15,7 +15,7 @@ const waHello = waLink(s.waHello);
 <div class="topbar" aria-label={s.contactInfo}>
   <div class="wrap wrap--wide topbar__inner">
     <span class="topbar__city"><Icon name="pin" size={16} /> <span>{site.address.city[lang]}<span class="topbar__state">, {site.address.state[lang]}</span></span></span>
-    <span class="topbar__phones"><Icon name="phone" size={16} /> <span><a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>, <a href={`tel:${site.phones[1].tel}`}>{site.phones[1].display}</a></span></span>
+    <span class="topbar__phones"><Icon name="phone" size={16} /> <span><a href={`tel:${site.phones[0].tel}`}>{site.phones[0].tel}</a>, <a href={`tel:${site.phones[1].tel}`}>{site.phones[1].tel}</a></span></span>
     <a class="topbar__wa" href={waHello} target="_blank" rel="noopener noreferrer" aria-label={s.chatWhatsapp}><Icon name="whatsapp" size={16} /> <span class="topbar__wa-text">{s.whatsapp}</span></a>
     <span class="topbar__tag">{site.segments[lang]}</span>
   </div>
@@ -133,6 +133,7 @@ const waHello = waLink(s.waHello);
   .topbar__tag { margin-left: auto; background: var(--sun); color: var(--ink); font-weight: 700; padding: 2px 10px; border-radius: 6px; font-size: 0.74rem; letter-spacing: 0.06em; opacity: 1; }
   /* Phones: city and both numbers. Wider screens add WhatsApp, state and tag. */
   .topbar .topbar__state, .topbar .topbar__wa, .topbar .topbar__tag { display: none; }
+  @media (max-width: 639px) { .topbar__inner { justify-content: center; } }
   @media (min-width: 640px) { .topbar .topbar__wa { display: inline-flex; margin-left: auto; } }
   @media (min-width: 1024px) {
     .topbar { font-size: 0.85rem; }

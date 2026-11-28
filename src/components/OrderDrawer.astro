@@ -39,7 +39,7 @@ const s = t(lang);
           <label for="o-note">{s.noteOptional}</label>
           <textarea id="o-note" name="note" rows="2" maxlength="300" placeholder={s.notePh}></textarea>
         </div>
-        <button class="btn btn--wa btn--block" type="submit"><Icon name="whatsapp" /> {s.sendOrder}</button>
+        <button class="btn btn--wa btn--block order__send" type="submit"><Icon name="whatsapp" /> <span>{s.sendOrder}</span></button>
         <p class="order__hint">{s.sendNote}</p>
         <div class="order__status" data-form-status role="status" aria-live="polite" hidden></div>
         <button class="order__clear" type="button" data-clear-order><Icon name="trash" size={16} /> {s.clearList}</button>
@@ -51,6 +51,8 @@ const s = t(lang);
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
 <style>
+  /* Keep the icon beside the label and fit it on one line on small phones. */
+  .order__send { gap: 8px; padding-inline: 14px; font-size: clamp(0.85rem, 3.9vw, 1rem); }
   .order { padding: 0; border: 0; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; background: transparent; }
   .order::backdrop { background: rgba(29, 22, 17, 0.55); }
   .order[open] { display: flex; justify-content: flex-end; align-items: flex-end; }
