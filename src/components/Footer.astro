@@ -21,6 +21,9 @@ const year = new Date().getFullYear();
       <a class="btn btn--sun btn--sm" href={waLink(s.waOrder)} target="_blank" rel="noopener noreferrer">
         <Icon name="whatsapp" /> {s.orderOnWa}
       </a>
+      <ul class="footer__social" aria-label={s.followUs}>
+        {site.social.map((n) => <li><a href={n.url} target="_blank" rel="noopener noreferrer" aria-label={n.name} title={n.name}><Icon name={n.icon} size={22} /></a></li>)}
+      </ul>
     </div>
 
     <div>
@@ -66,6 +69,9 @@ const year = new Date().getFullYear();
   .footer__logo em { font-style: normal; color: var(--sun); }
   .footer__kn { color: var(--sun); font-weight: 600; margin: 8px 0 10px; }
   .footer__brand p { max-width: 38ch; font-size: 0.95rem; }
+  .footer__social { list-style: none; padding: 0; margin: 18px 0 0; display: flex; gap: 10px; }
+  .footer__social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; transition: background 0.2s, color 0.2s; }
+  .footer__social a:hover { background: var(--sun); border-color: var(--sun); color: #10311f; }
   .footer__title { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sun); margin-bottom: 14px; }
   :lang(kn) .footer__title { letter-spacing: 0.02em; font-size: 0.9rem; }
   .footer__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 0.95rem; }

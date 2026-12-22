@@ -19,6 +19,11 @@ export const site = {
   ],
   // Confirmed client WhatsApp number: international digits only (country code 91, no "+", spaces or dashes).
   whatsapp: "919483269148",
+  // Social links shown as icons in the footer. `icon` is a name from components/Icon.astro.
+  social: [
+    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/posts/karunadu_available-for-bengaluru-activity-7533431982685364225-0_aS" },
+    { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/karunadu_distributors" },
+  ],
   // Statutory registrations shown in the footer and structured data.
   gstin: "29CQZPS8713H1ZR",
   fssai: "21226009005490",
